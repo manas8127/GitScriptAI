@@ -1,9 +1,8 @@
 // Hook: streams responses from a Creator Agent with SSE
 import { useState, useCallback } from "react";
 import { useAuthStore } from "@/store/authStore";
+import { API_BASE } from "@/lib/api";
 import type { AgentType } from "@/types";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 interface UseAgentChatReturn {
   messages: AgentMessage[];
@@ -29,7 +28,7 @@ export function useAgentChat(projectId: string): UseAgentChatReturn {
 
       try {
         const res = await fetch(
-          `${BASE_URL}/api/v1/projects/${projectId}/agents/${agentType}/chat`,
+          `${API_BASE}/api/v1/projects/${projectId}/agents/${agentType}/chat`,
           {
             method: "POST",
             headers: {

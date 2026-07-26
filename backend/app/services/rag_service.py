@@ -16,6 +16,130 @@ client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
 CHUNK_SIZE = 500   # words per chunk
 CHUNK_OVERLAP = 50
 
+# ---------------------------------------------------------------------------
+# Demo / offline search results — keyed by normalised query string.
+# Used by the search router so the demo path never calls OpenAI.
+# ---------------------------------------------------------------------------
+DEMO_SEARCH_RESULTS: dict = {
+    "where does aria first appear": [
+        {
+            "episode_number": 3,
+            "chunk_text": (
+                "Aria steps out of the shadows of the old library, her silver cloak catching "
+                "the last rays of sunlight. She introduces herself to Marcus with a cautious smile, "
+                "hinting that she has been watching him for weeks."
+            ),
+            "similarity": 0.97,
+            "script_id": "ep-003",
+        },
+        {
+            "episode_number": 5,
+            "chunk_text": (
+                "We learn through a brief flashback that Aria grew up in the northern provinces "
+                "and trained under the old order of archivists before the purge."
+            ),
+            "similarity": 0.91,
+            "script_id": "ep-005",
+        },
+        {
+            "episode_number": 8,
+            "chunk_text": (
+                "Aria reveals the sigil on her wrist to the council, silencing every argument "
+                "in the chamber and confirming her lineage beyond doubt."
+            ),
+            "similarity": 0.87,
+            "script_id": "ep-008",
+        },
+    ],
+    "what is the prophecy": [
+        {
+            "episode_number": 1,
+            "chunk_text": (
+                "Elder Soren recites the ancient verse: 'When two moons align and the river "
+                "runs silver, the heir of the forgotten throne shall rise from exile.'"
+            ),
+            "similarity": 0.96,
+            "script_id": "ep-001",
+        },
+        {
+            "episode_number": 12,
+            "chunk_text": (
+                "The prophecy is revisited after Marcus discovers the second half of the tablet, "
+                "revealing a warning about the cost the chosen one must pay."
+            ),
+            "similarity": 0.93,
+            "script_id": "ep-012",
+        },
+        {
+            "episode_number": 20,
+            "chunk_text": (
+                "Aria realises the prophecy was deliberately mistranslated by the council to "
+                "conceal the true identity of the heir."
+            ),
+            "similarity": 0.88,
+            "script_id": "ep-020",
+        },
+    ],
+    "marcus betrayal": [
+        {
+            "episode_number": 18,
+            "chunk_text": (
+                "Marcus hands the encrypted key to Commander Draven in exchange for his "
+                "sister's freedom, unaware that Draven has already ordered her execution."
+            ),
+            "similarity": 0.95,
+            "script_id": "ep-018",
+        },
+        {
+            "episode_number": 19,
+            "chunk_text": (
+                "Aria confronts Marcus in the rain outside the citadel. He cannot meet her eyes. "
+                "The betrayal is complete, and the resistance is left without its cipher."
+            ),
+            "similarity": 0.92,
+            "script_id": "ep-019",
+        },
+        {
+            "episode_number": 22,
+            "chunk_text": (
+                "Marcus attempts to redeem himself by smuggling the resistance's manifest out of "
+                "the capital, risking capture at every checkpoint."
+            ),
+            "similarity": 0.84,
+            "script_id": "ep-022",
+        },
+    ],
+    "final battle": [
+        {
+            "episode_number": 38,
+            "chunk_text": (
+                "The armies converge on the Ashfield plains at dawn. Aria leads the vanguard "
+                "while Marcus secures the eastern flank, their uneasy alliance tested to its limit."
+            ),
+            "similarity": 0.98,
+            "script_id": "ep-038",
+        },
+        {
+            "episode_number": 37,
+            "chunk_text": (
+                "Preparations for the decisive assault are underway. Supply lines are cut, "
+                "scouts report Draven has fortified the ridge with war-engines never seen before."
+            ),
+            "similarity": 0.90,
+            "script_id": "ep-037",
+        },
+        {
+            "episode_number": 36,
+            "chunk_text": (
+                "The resistance council votes to commit every remaining fighter to a single "
+                "overwhelming strike rather than a prolonged siege."
+            ),
+            "similarity": 0.85,
+            "script_id": "ep-036",
+        },
+    ],
+}
+
 
 def _chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> List[str]:
     words = text.split()

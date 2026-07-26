@@ -14,12 +14,19 @@ class Settings(BaseSettings):
     # Redis (optional)
     REDIS_URL: str = "redis://localhost:6379"
 
-    # OpenAI
+    # OpenAI — latest models
     OPENAI_API_KEY: str = ""
     OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
-    OPENAI_CHAT_MODEL: str = "gpt-4o"
-    OPENAI_TTS_MODEL: str = "tts-1-hd"
-    OPENAI_IMAGE_MODEL: str = "dall-e-3"
+    OPENAI_CHAT_MODEL: str = "gpt-5.6-terra"       # best reasoning, rich output
+    OPENAI_FAST_MODEL: str = "gpt-5.6-sol"          # fastest, lightweight tasks
+    OPENAI_MINI_MODEL: str = "gpt-5.6-luna"         # balanced speed/quality
+    OPENAI_TTS_MODEL: str = "gpt-4o-mini-tts"       # newest TTS, better quality
+    OPENAI_IMAGE_MODEL: str = "gpt-image-2"         # state-of-the-art image generation
+    OPENAI_VIDEO_MODEL: str = "sora-2"              # video (requires separate access)
+
+    # Demo
+    DEMO_MODE: bool = True
+    ASSETS_DIR: str = "./public/demo-assets"
 
     # Databricks
     DATABRICKS_HOST: str = ""
@@ -28,7 +35,7 @@ class Settings(BaseSettings):
     DATABRICKS_SCHEMA: str = "main"
 
     # CORS
-    CORS_ORIGINS: List[str] = ["http://localhost:3000"]
+    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:3001"]
 
     class Config:
         env_file = ".env"

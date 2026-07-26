@@ -1,0 +1,84 @@
+{
+  "portraits": [
+    {
+      "id": "protagonist",
+      "name": "The Protagonist",
+      "role": "protagonist",
+      "accentColor": "#00d4ff",
+      "svg": "/assets/portraits/protagonist.svg",
+      "png": "/assets/portraits/protagonist.png"
+    },
+    {
+      "id": "neil",
+      "name": "Neil",
+      "role": "ally",
+      "accentColor": "#00c48c",
+      "svg": "/assets/portraits/neil.svg",
+      "png": "/assets/portraits/neil.png"
+    },
+    {
+      "id": "kat",
+      "name": "Katherine 'Kat'",
+      "role": "ally",
+      "accentColor": "#00c48c",
+      "svg": "/assets/portraits/kat.svg",
+      "png": "/assets/portraits/kat.png"
+    },
+    {
+      "id": "sator",
+      "name": "Andrei Sator",
+      "role": "antagonist",
+      "accentColor": "#ff4d6d",
+      "svg": "/assets/portraits/sator.svg",
+      "png": "/assets/portraits/sator.png"
+    },
+    {
+      "id": "fay",
+      "name": "Fay",
+      "role": "handler",
+      "accentColor": "#a855f7",
+      "svg": "/assets/portraits/fay.svg",
+      "png": "/assets/portraits/fay.png"
+    },
+    {
+      "id": "barbara",
+      "name": "Barbara",
+      "role": "scientist",
+      "accentColor": "#a855f7",
+      "svg": "/assets/portraits/barbara.svg",
+      "png": "/assets/portraits/barbara.png"
+    },
+    {
+      "id": "priya",
+      "name": "Priya Singh",
+      "role": "operative",
+      "accentColor": "#a855f7",
+      "svg": "/assets/portraits/priya.svg",
+      "png": "/assets/portraits/priya.png"
+    },
+    {
+      "id": "wheeler",
+      "name": "Wheeler",
+      "role": "operative",
+      "accentColor": "#a855f7",
+      "svg": "/assets/portraits/wheeler.svg",
+      "png": "/assets/portraits/wheeler.png"
+    },
+    {
+      "id": "volkov",
+      "name": "Volkov",
+      "role": "enforcer",
+      "accentColor": "#f97316",
+      "svg": "/assets/portraits/volkov.svg",
+      "png": "/assets/portraits/volkov.png"
+    },
+    {
+      "id": "mahir",
+      "name": "Mahir",
+      "role": "operative",
+      "accentColor": "#a855f7",
+      "svg": "/assets/portraits/mahir.svg",
+      "png": "/assets/portraits/mahir.png"
+    }
+  ]
+}

@@ -1,26 +1,664 @@
+/* ============================================================
+   GitScript AI — Red & White Minimalist Design System
+   Professional screenplay intelligence tool
+   Clean, breathable, purposeful. Like Final Draft meets Linear.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. GOOGLE FONTS
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+/* ------------------------------------------------------------
+   2. TAILWIND DIRECTIVES
+   ------------------------------------------------------------ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------
+   3. CSS CUSTOM PROPERTIES — DESIGN TOKENS
+   ------------------------------------------------------------ */
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  /* --- Backgrounds --- */
+  --bg:              #FFFFFF;
+  --bg-secondary:    #F8F8F8;
+  --bg-tertiary:     #F2F2F2;
+
+  /* --- Borders --- */
+  --border:          #E8E8E8;
+  --border-strong:   #D0D0D0;
+
+  /* --- Accent — Cinematic Red --- */
+  --accent:          #C41230;
+  --accent-dim:      #C4123010;
+  --accent-light:    #FDEAEC;
+  --accent-hover:    #A50F28;
+
+  /* --- Text --- */
+  --text-primary:    #0A0A0A;
+  --text-secondary:  #555555;
+  --text-muted:      #999999;
+
+  /* --- Semantic --- */
+  --success:         #1A5C38;
+  --warning:         #92400E;
+
+  /* --- Typography --- */
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-ui:         'Inter', system-ui, sans-serif;
+  --font-screenplay: 'Courier Prime', 'Courier New', Courier, monospace;
+  --font-mono:       'JetBrains Mono', ui-monospace, monospace;
+
+  /* --- Layout --- */
+  --sidebar-width:   240px;
+  --header-height:   56px;
+
+  /* --- Elevation (light mode: subtle, no colored shadows) --- */
+  --shadow-card:     0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md:       0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg:       0 8px 32px rgba(0, 0, 0, 0.08);
+
+  /* --- Spacing --- */
+  --section-padding: 24px;
+  --component-padding: 16px;
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+/* ------------------------------------------------------------
+   4. BASE RESET & BODY
+   ------------------------------------------------------------ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0A0A0A;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    color: #555555;
+    line-height: 1.7;
+  }
+
+  a {
+    color: #C41230;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: #A50F28;
+  }
+
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  ::selection {
+    background-color: #FDEAEC;
+    color: #0A0A0A;
+  }
+
+  input, textarea, select, button {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #E8E8E8;
+    margin: 1.5rem 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th {
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #999999;
+    padding: 0.625rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #E8E8E8;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #555555;
+    border-bottom: 1px solid #E8E8E8;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background-color: #F8F8F8;
+    color: #0A0A0A;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  ul, ol {
+    padding-left: 1.5rem;
+    color: #555555;
+  }
+
+  li {
+    margin-bottom: 0.25rem;
+  }
 }
 
-/* CodeMirror dark theme overrides */
-.cm-editor {
-  height: 100%;
-  font-size: 14px;
-  line-height: 1.7;
+/* ------------------------------------------------------------
+   5. CUSTOM SCROLLBAR — 4px, red thumb
+   ------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
 }
 
-.cm-scroller {
-  overflow: auto;
+::-webkit-scrollbar-track {
+  background: #E8E8E8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C41230;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A50F28;
+}
+
+::-webkit-scrollbar-corner {
+  background: #E8E8E8;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C41230 #E8E8E8;
+}
+
+/* ------------------------------------------------------------
+   6. ANIMATION KEYFRAMES — minimal, purposeful
+   ------------------------------------------------------------ */
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+/* ------------------------------------------------------------
+   7. COMPONENT LAYER
+   ------------------------------------------------------------ */
+@layer components {
+
+  /* --- Fade in --- */
+  .fade-in {
+    animation: fadeIn 0.2s ease;
+  }
+
+  /* --- Skeleton shimmer --- */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #F2F2F2 0px,
+      #E8E8E8 200px,
+      #F2F2F2 400px
+    );
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+
+  /* --- Screenplay text — always Courier Prime on white --- */
+  .screenplay {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #0A0A0A;
+    background-color: #FFFFFF;
+    letter-spacing: 0;
+  }
+
+  /* --- Scene heading --- */
+  .scene-heading {
+    font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0A0A0A;
+    line-height: 1.9;
+  }
+
+  /* --- Slate bar — signature top-of-panel element --- */
+  .slate-bar {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 var(--component-padding);
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E8E8E8;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-variant-caps: small-caps;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #C41230;
+    user-select: none;
+  }
+
+  /* --- Section title — Playfair Display + red underline --- */
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0A0A0A;
+    position: relative;
+    padding-bottom: 14px;
+    display: inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #C41230;
+  }
+
+  /* --- Card — white, hairline border, subtle shadow --- */
+  .card {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E8E8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+  }
+
+  /* --- Badges --- */
+  .badge-critical {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.175rem 0.5rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: #FDEAEC;
+    color: #C41230;
+    border: 1px solid #C41230;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .badge-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.175rem 0.5rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #D97706;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .badge-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.175rem 0.5rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: #F0F4FF;
+    color: #3730A3;
+    border: 1px solid #6366F1;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .badge-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.175rem 0.5rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: #ECFDF5;
+    color: #1A5C38;
+    border: 1px solid #059669;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* --- Primary button — accent red, used ONCE per screen --- */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background-color: #C41230;
+    color: #FFFFFF;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #C41230;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    white-space: nowrap;
+    user-select: none;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #A50F28;
+    border-color: #A50F28;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* --- Ghost button — white bg, hairline border, hovers red --- */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background-color: #FFFFFF;
+    color: #555555;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #E8E8E8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+    white-space: nowrap;
+    user-select: none;
+    text-decoration: none;
+  }
+
+  .btn-ghost:hover {
+    border-color: #C41230;
+    color: #C41230;
+  }
+
+  .btn-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* --- Sidebar nav item — red left border for active state --- */
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem;
+    color: #555555;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    text-decoration: none;
+    user-select: none;
+    border-left: 2px solid transparent;
+  }
+
+  .sidebar-item:hover {
+    background-color: #F8F8F8;
+    color: #0A0A0A;
+  }
+
+  .sidebar-item.active {
+    background-color: #FDEAEC;
+    color: #C41230;
+    border-left-color: #C41230;
+    font-weight: 600;
+  }
+
+  /* --- Form input --- */
+  .input-field {
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    border: 1px solid #E8E8E8;
+    border-radius: 6px;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: border-color var(--transition-fast);
+    outline: none;
+  }
+
+  .input-field::placeholder {
+    color: #999999;
+  }
+
+  .input-field:hover:not(:focus) {
+    border-color: #D0D0D0;
+  }
+
+  .input-field:focus {
+    border-color: #C41230;
+  }
+
+  /* --- Monospace data display (commit hashes, timecodes) --- */
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.8125em;
+    letter-spacing: -0.01em;
+  }
+
+  /* --- Layout primitives --- */
+  .app-shell {
+    display: flex;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #FFFFFF;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #F8F8F8;
+    border-right: 1px solid #E8E8E8;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100dvh;
+    position: relative;
+    background-color: #FFFFFF;
+  }
+
+  .header-bar {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid #E8E8E8;
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .page-content {
+    padding: var(--section-padding) 2rem;
+    max-width: 1400px;
+  }
+
+  /* --- Divider --- */
+  .divider {
+    height: 1px;
+    background-color: #E8E8E8;
+    margin: 0.75rem 0;
+  }
+
+  /* --- Tag chip --- */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.5rem;
+    background-color: #F2F2F2;
+    color: #555555;
+    border: 1px solid #E8E8E8;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* --- Progress bar --- */
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    background-color: #E8E8E8;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: #C41230;
+    border-radius: 1px;
+    transition: width 0.6s ease;
+  }
+
+  /* --- Focus management --- */
+  :focus-visible {
+    outline: 2px solid #C41230;
+    outline-offset: 2px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   8. LOCALIZATION FONT CLASSES
+   ------------------------------------------------------------ */
+.font-tamil {
+  font-family: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
+  line-height: 1.9;
+}
+
+.font-telugu {
+  font-family: 'Noto Sans Telugu', 'Inter', system-ui, sans-serif;
+  line-height: 1.9;
+}
+
+.font-bengali {
+  font-family: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+  line-height: 1.9;
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+  line-height: 1.9;
+}
+
+/* ------------------------------------------------------------
+   9. PRINT OVERRIDES
+   ------------------------------------------------------------ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .sidebar,
+  .header-bar {
+    display: none;
+  }
+
+  .main-content {
+    height: auto;
+    overflow: visible;
+  }
+
+  .screenplay {
+    font-size: 12pt;
+    line-height: 1.9;
+  }
 }
