@@ -4,8 +4,6 @@
 
 GitScript AI gives writing rooms version control, story memory, AI review, and cinematic scene previews in one workspace. It was built as a HackCulture Zero to One MVP for Pocket FM's creator-superpowers challenge.
 
-![GitScript AI product overview](docs/images/product-overview.png)
-
 ## Why GitScript AI
 
 Serialized audio dramas can span hundreds of episodes and multiple writing teams. Keeping character history, plot continuity, and production context aligned is difficult when work is spread across documents and chat threads. GitScript AI brings those workflows into a shared, story-aware workspace.
